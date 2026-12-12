@@ -431,7 +431,7 @@ jobs:
       - name: 'Use the default Xcode, an Xcode 26 that still ships Simulator.app'
         run: |-
           xcodebuild -version
-          xcodebuild -version | grep -q '^Xcode 26\.'
+          grep -q '^Xcode 26\.' <<< "$(xcodebuild -version)"
           test -d "$(xcode-select -p)/Applications/Simulator.app"
       - name: 'Boot an iPhone on the newest iOS 26 Simulator runtime'
         run: |-
